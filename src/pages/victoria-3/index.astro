@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Vic3Subnav from '../../components/Vic3Subnav.astro';
+import { slugifyBuilding, vic3Buildings, vic3Data } from '../../lib/vic3/data';
+---
+<BaseLayout
+  title="Victoria 3 v1.15 economy calculators"
+  description="Victoria 3 v1.15 building profit, goods balance, Economy of Scale, and production method calculators from the official Paradox wiki."
+  path="/victoria-3/"
+  appName="Victoria 3 calculators"
+>
+  <Vic3Subnav />
+  <h1 class="text-3xl font-semibold">Victoria 3 (v1.15)</h1>
+  <p class="mt-3 max-w-3xl text-[#c5d0e0]">
+    Sources: {vic3Data.generated_from.buildings}; {vic3Data.generated_from.production_methods}; {vic3Data.generated_from.goods}; {vic3Data.generated_from.economy_of_scale}.
+  </p>
+  <div class="mt-6 grid gap-3 md:grid-cols-2">
+    <a class="panel p-4 no-underline hover:border-[#3dd68c]" href="/victoria-3/building-calculator/">Building profit, goods balance & Economy of Scale</a>
+    <a class="panel p-4 no-underline hover:border-[#3dd68c]" href="/victoria-3/production-methods/">Production method upgrade comparator</a>
+  </div>
+  <h2 class="mt-10 text-xl font-semibold text-[#3dd68c]">All 19 verified buildings</h2>
+  <ul class="mt-3 grid gap-2 md:grid-cols-2">
+    {vic3Buildings.map((b) => (
+      <li class="panel p-3">
+        <a class="font-medium text-[#e8eef8] hover:text-[#3dd68c]" href={`/victoria-3/buildings/${slugifyBuilding(b.id)}/`}>{b.name}</a>
+        <p class="text-sm text-[#c5d0e0]">{b.building_group} · {b.pm_groups.length} PM groups</p>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

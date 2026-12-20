@@ -1,0 +1,17 @@
+---
+interface Props {
+  faqs: { q: string; a: string }[];
+}
+const { faqs } = Astro.props;
+---
+<section class="mt-10">
+  <h2 class="mb-4 text-xl font-semibold text-[#f0b429]">FAQ</h2>
+  <div class="space-y-3">
+    {faqs.map((f) => (
+      <details class="panel px-4 py-3">
+        <summary class="cursor-pointer font-medium">{f.q}</summary>
+        <p class="mt-2 text-sm text-[#c5d0e0]">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

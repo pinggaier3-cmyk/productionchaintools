@@ -1,0 +1,1861 @@
+{
+  "game": "Workers & Resources: Soviet Republic",
+  "source": "Hooded Horse official wiki (wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic)",
+  "wiki_current_game_version": "1.1.1.7",
+  "wiki_current_game_version_released": "June 16th, 2026",
+  "units": {
+    "production_basis": "Maximum per work day (Buildings page: \"shown as the maximum for one work day (1 real-life minute)\")",
+    "mass": "tons (t)",
+    "electricity": "Dedicated infobox \"electricity consumption\" values are recorded as MWh per day; Buildings table lists MW or lighting/living/heating factors."
+  },
+  "source_rules": [
+    "Dedicated building page (or resource page carrying the building stats) wins over the Buildings statistics table.",
+    "Any discrepancy is recorded in wiki_conflict_note.",
+    "Buildings only present in the Buildings statistics table are marked source_type = \"buildings_table\"."
+  ],
+  "buildings": [
+    {
+      "id": "food_factory",
+      "name": "Food factory",
+      "category": "food",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Food_factory",
+      "workers": 170,
+      "outputs": [
+        {
+          "resource": "Food",
+          "amount": 20.0,
+          "unit": "t",
+          "raw": "20t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Crops",
+          "amount": 42.0,
+          "unit": "t",
+          "raw": "42t"
+        }
+      ],
+      "export_storage": "25t Food",
+      "import_storage": "72t Crops",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "7.6",
+      "electricity_consumption_mwh_per_day": 7.6,
+      "water_consumption_m3_per_day": 3.4,
+      "water_minimum_quality_pct": 97.0,
+      "pollution_wiki_value": "7.5",
+      "buildings_table_values": {
+        "workers": 170,
+        "production": [
+          {
+            "resource": "Food",
+            "amount": 20.4,
+            "unit": "t",
+            "raw": "20.4 t of"
+          }
+        ],
+        "consumption": "42.5 t Crops; living factor 1.5",
+        "export_storage": "50 t Warehouse",
+        "import_storage": "90 t Warehouse"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output food: 20.0 vs table 20.4; input crops: 42.0 vs table 42.5"
+    },
+    {
+      "id": "distillery",
+      "name": "Distillery",
+      "category": "food",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Distillery",
+      "workers": 100,
+      "outputs": [
+        {
+          "resource": "Alcohol",
+          "amount": 6.0,
+          "unit": "t",
+          "raw": "6.0t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Crops",
+          "amount": 30.0,
+          "unit": "t",
+          "raw": "30.0t"
+        }
+      ],
+      "export_storage": "15t Alcohol",
+      "import_storage": "72t Crops",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "13",
+      "electricity_consumption_mwh_per_day": 13.0,
+      "water_consumption_m3_per_day": 2.0,
+      "water_minimum_quality_pct": 95.0,
+      "pollution_wiki_value": "11.8",
+      "buildings_table_values": {
+        "workers": 100,
+        "production": [
+          {
+            "resource": "Alcohol",
+            "amount": 6.0,
+            "unit": "t",
+            "raw": "6 t of"
+          }
+        ],
+        "consumption": "30 t Crops; 0.17 MW",
+        "export_storage": "30 t Warehouse",
+        "import_storage": "80 t Warehouse"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "steel_mill",
+      "name": "Steel mill",
+      "category": "steel",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Steel_mill",
+      "workers": 500,
+      "outputs": [
+        {
+          "resource": "Steel",
+          "amount": 43.0,
+          "unit": "t",
+          "raw": "43 t per workday"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Iron",
+          "amount": 200.0,
+          "unit": "t",
+          "raw": "200 t"
+        },
+        {
+          "resource": "Coal",
+          "amount": 357.0,
+          "unit": "t",
+          "raw": "357 t"
+        }
+      ],
+      "electricity_consumption_mwh_per_day": 33.0,
+      "water_consumption_m3_per_day": 10.0,
+      "circuit_breaker_kw": 800,
+      "pollution_wiki_value": "39.90 tons/year",
+      "export_storage": "Steel 150 t",
+      "import_storage": "Iron 150 t; Coal 150 t",
+      "buildings_table_values": {
+        "workers": 500,
+        "production": [
+          {
+            "resource": "Steel",
+            "amount": 40.0,
+            "unit": "t",
+            "raw": "40 t of"
+          }
+        ],
+        "consumption": "375 t Coal; 200 t Iron; 0.19 MW",
+        "export_storage": "150 t Open storage",
+        "import_storage": "150 t Iron; 150 t Coal"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output steel: 43.0 vs table 40.0; input coal: 357.0 vs table 375.0"
+    },
+    {
+      "id": "cement_plant",
+      "name": "Cement plant",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Cement_plant",
+      "workers": 30,
+      "outputs": [
+        {
+          "resource": "Cement",
+          "amount": 81.0,
+          "unit": "t",
+          "raw": "81t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Coal",
+          "amount": 22.0,
+          "unit": "t",
+          "raw": "22t"
+        },
+        {
+          "resource": "Gravel",
+          "amount": 210.0,
+          "unit": "t",
+          "raw": "210t"
+        }
+      ],
+      "export_storage": "70t Cement",
+      "import_storage": "75t Coal; 75t Gravel",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "6.9",
+      "electricity_consumption_mwh_per_day": 6.9,
+      "water_consumption_m3_per_day": 0.6,
+      "pollution_wiki_value": "14.00",
+      "buildings_table_values": {
+        "workers": 30,
+        "production": [
+          {
+            "resource": "Cement",
+            "amount": 81.0,
+            "unit": "t",
+            "raw": "81 t of"
+          }
+        ],
+        "consumption": "22.5 t Coal; 210 t Gravel; 0.1 MW",
+        "export_storage": "70 t Cement",
+        "import_storage": "75 t Coal; 75 t Gravel"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: input coal: 22.0 vs table 22.5"
+    },
+    {
+      "id": "cement_plant_large",
+      "name": "Large cement plant",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Cement_plant",
+      "workers": 40,
+      "outputs": [
+        {
+          "resource": "Cement",
+          "amount": 108.0,
+          "unit": "t",
+          "raw": "108t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Coal",
+          "amount": 28.0,
+          "unit": "t",
+          "raw": "28t"
+        },
+        {
+          "resource": "Gravel",
+          "amount": 240.0,
+          "unit": "t",
+          "raw": "240t"
+        }
+      ],
+      "export_storage": "200t Cement",
+      "import_storage": "200t Coal; 200t Gravel",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "6.3",
+      "electricity_consumption_mwh_per_day": 6.3,
+      "water_consumption_m3_per_day": 0.8,
+      "pollution_wiki_value": "17.20",
+      "wiki_conflict_note": "Second infobox on the Cement plant page; not listed separately in the Buildings statistics table."
+    },
+    {
+      "id": "concrete_plant",
+      "name": "Concrete plant",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Concrete_plant",
+      "workers": 5,
+      "outputs": [
+        {
+          "resource": "Concrete",
+          "amount": 175.0,
+          "unit": "t",
+          "raw": "175t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Gravel",
+          "amount": 135.0,
+          "unit": "t",
+          "raw": "135t"
+        },
+        {
+          "resource": "Cement",
+          "amount": 30.0,
+          "unit": "t",
+          "raw": "30t"
+        }
+      ],
+      "export_storage": "0.5t Concrete",
+      "import_storage": "80t Gravel; 40t Cement",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "15",
+      "electricity_consumption_mwh_per_day": 15.0,
+      "water_consumption_m3_per_day": 85.1,
+      "water_minimum_quality_pct": 55.0,
+      "pollution_wiki_value": "8.40",
+      "buildings_table_values": {
+        "workers": 5,
+        "production": [
+          {
+            "resource": "Concrete",
+            "amount": 175.0,
+            "unit": "t",
+            "raw": "175 t of"
+          }
+        ],
+        "consumption": "135 t Gravel; 30 t Cement; 0.2 MW",
+        "export_storage": "0.5 t Concrete",
+        "import_storage": "80 t Aggregate; 40 t Cement"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "asphalt_plant",
+      "name": "Asphalt plant",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Asphalt_plant",
+      "workers": 5,
+      "outputs": [
+        {
+          "resource": "Asphalt",
+          "amount": 145.0,
+          "unit": "t",
+          "raw": "145t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Bitumen",
+          "amount": 20.0,
+          "unit": "t",
+          "raw": "20t"
+        },
+        {
+          "resource": "Gravel",
+          "amount": 125.0,
+          "unit": "t",
+          "raw": "125t"
+        }
+      ],
+      "export_storage": "0.50t Asphalt",
+      "import_storage": "15t Bitumen; 30t Gravel",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "18",
+      "electricity_consumption_mwh_per_day": 18.0,
+      "water_consumption_m3_per_day": 0.1,
+      "pollution_wiki_value": "7.00",
+      "buildings_table_values": {
+        "workers": 5,
+        "production": [
+          {
+            "resource": "Asphalt",
+            "amount": 145.0,
+            "unit": "t",
+            "raw": "145 t of"
+          }
+        ],
+        "consumption": "125 t Gravel; 20 t of Bitumen; 3 MW",
+        "export_storage": "0.5 t Asphalt",
+        "import_storage": "15 t Oil tank; 30 t Aggregate"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: input bitumen: 20.0 vs table None"
+    },
+    {
+      "id": "brick_factory",
+      "name": "Brick factory",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Brick_factory",
+      "workers": 75,
+      "outputs": [
+        {
+          "resource": "Bricks",
+          "amount": 51.0,
+          "unit": "t",
+          "raw": "51t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Coal",
+          "amount": 33.0,
+          "unit": "t",
+          "raw": "33t"
+        }
+      ],
+      "export_storage": "56t Bricks",
+      "import_storage": "75t Coal",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "3",
+      "electricity_consumption_mwh_per_day": 3.0,
+      "water_consumption_m3_per_day": 1.5,
+      "pollution_wiki_value": "17.00",
+      "buildings_table_values": {
+        "workers": 75,
+        "production": [
+          {
+            "resource": "Bricks",
+            "amount": 51.0,
+            "unit": "t",
+            "raw": "51 t of"
+          }
+        ],
+        "consumption": "33.75 t Coal",
+        "export_storage": "70 t Open storage",
+        "import_storage": "75 t Aggregate"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: input coal: 33.0 vs table 33.75"
+    },
+    {
+      "id": "prefab_panels_factory",
+      "name": "Prefab panels factory",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Prefab_panels_factory",
+      "workers": 65,
+      "outputs": [
+        {
+          "resource": "Prefab panels",
+          "amount": 71.0,
+          "unit": "t",
+          "raw": "71 t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Cement",
+          "amount": 9.8,
+          "unit": "t",
+          "raw": "9.8 t"
+        },
+        {
+          "resource": "Gravel",
+          "amount": 65.0,
+          "unit": "t",
+          "raw": "65 t"
+        }
+      ],
+      "export_storage": "108t Prefab panels",
+      "import_storage": "25t Cement; 70t Gravel",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "8.0",
+      "electricity_consumption_mwh_per_day": 8.0,
+      "water_consumption_m3_per_day": 1.3,
+      "pollution_wiki_value": "6.20",
+      "infobox_inputs": [
+        {
+          "resource": "Cement",
+          "amount": 33.0,
+          "unit": "t",
+          "raw": "33t"
+        },
+        {
+          "resource": "Gravel",
+          "amount": 65.0,
+          "unit": "t",
+          "raw": "65t"
+        }
+      ],
+      "value_basis": "Production prose of the dedicated Prefab panels factory page",
+      "wiki_conflict_note": "Wiki infobox lists 33t cement (likely copied from 33t construction concrete cost); Buildings table lists 9.75t | Dedicated page used; Buildings table differs: output prefab panels: 71.0 vs table 71.5; input cement: 9.8 vs table 9.75",
+      "buildings_table_values": {
+        "workers": 65,
+        "production": [
+          {
+            "resource": "Prefab panels",
+            "amount": 71.5,
+            "unit": "t",
+            "raw": "71.5 t of"
+          }
+        ],
+        "consumption": "9.75 t Cement; 65 t Gravel; 0.1 MW; living factor 1.0",
+        "export_storage": "120 t Open storage",
+        "import_storage": "25 t Cement; 70 t Aggregate"
+      }
+    },
+    {
+      "id": "chemical_plant",
+      "name": "Chemical plant (small)",
+      "category": "chemicals",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Chemical_plant",
+      "workers": 60,
+      "outputs": [
+        {
+          "resource": "Chemicals",
+          "amount": 0.81,
+          "unit": "t",
+          "raw": "0.81t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Gravel",
+          "amount": 0.72,
+          "unit": "t",
+          "raw": "0.72t"
+        },
+        {
+          "resource": "Wood",
+          "amount": 0.84,
+          "unit": "t",
+          "raw": "0.84t"
+        },
+        {
+          "resource": "Crops",
+          "amount": 0.78,
+          "unit": "t",
+          "raw": "0.78t"
+        },
+        {
+          "resource": "Oil",
+          "amount": 1.2,
+          "unit": "t",
+          "raw": "1.2t"
+        },
+        {
+          "resource": "Water",
+          "amount": 10.0,
+          "unit": "m3",
+          "raw": "10m3"
+        }
+      ],
+      "export_storage": "3t Chemicals",
+      "import_storage": "8t Crops; 20t Oil; 10t Gravel; 10t Wood",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "25",
+      "electricity_consumption_mwh_per_day": 25.0,
+      "water_consumption_m3_per_day": 1.2,
+      "water_minimum_quality_pct": 67.0,
+      "pollution_wiki_value": "15.20",
+      "buildings_table_values": {
+        "workers": 50,
+        "production": [
+          {
+            "resource": "Chemicals",
+            "amount": 0.5,
+            "unit": "t",
+            "raw": "0.5 t of"
+          }
+        ],
+        "consumption": "0.5 t Gravel; 0.5 t Wood; 0.5 t Crops; 1 t Oil; 0.24 MW",
+        "export_storage": "10 t Warehouse",
+        "import_storage": "10 t Warehouse; 20 t Oil tank; 10 t Aggregate; 10 t Open storage"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: workers 60 vs table 50; output chemicals: 0.81 vs table 0.5; input crops: 0.78 vs table 0.5; input gravel: 0.72 vs table 0.5; input oil: 1.2 vs table 1.0; input wood: 0.84 vs table 0.5"
+    },
+    {
+      "id": "chemical_plant_large",
+      "name": "Large chemical plant",
+      "category": "chemicals",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Chemical_plant",
+      "workers": 700,
+      "outputs": [
+        {
+          "resource": "Chemicals",
+          "amount": 9.4,
+          "unit": "t",
+          "raw": "9.4t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Gravel",
+          "amount": 8.4,
+          "unit": "t",
+          "raw": "8.4t"
+        },
+        {
+          "resource": "Wood",
+          "amount": 9.8,
+          "unit": "t",
+          "raw": "9.8t"
+        },
+        {
+          "resource": "Crops",
+          "amount": 9.1,
+          "unit": "t",
+          "raw": "9.1t"
+        },
+        {
+          "resource": "Oil",
+          "amount": 14.0,
+          "unit": "t",
+          "raw": "14t"
+        },
+        {
+          "resource": "Water",
+          "amount": 119.0,
+          "unit": "m3",
+          "raw": "119m3"
+        }
+      ],
+      "export_storage": "45t Chemicals",
+      "import_storage": "120t Crops; 300t Oil; 150t Gravel; 150t Wood",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "197 MWH",
+      "electricity_consumption_mwh_per_day": 197.0,
+      "water_consumption_m3_per_day": 14.0,
+      "water_minimum_quality_pct": 67.0,
+      "pollution_wiki_value": "65.20",
+      "wiki_conflict_note": "Second infobox on the Chemical plant page; not listed separately in the Buildings statistics table."
+    },
+    {
+      "id": "explosives_factory",
+      "name": "Explosives factory",
+      "category": "chemicals",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Explosives_factory",
+      "workers": 75,
+      "outputs": [
+        {
+          "resource": "Explosives",
+          "amount": 1.2,
+          "unit": "t",
+          "raw": "1.2t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Chemicals",
+          "amount": 0.75,
+          "unit": "t",
+          "raw": "0.75t"
+        },
+        {
+          "resource": "Gravel",
+          "amount": 2.6,
+          "unit": "t",
+          "raw": "2.6t"
+        },
+        {
+          "resource": "Water",
+          "amount": 1.5,
+          "unit": "m3/day",
+          "raw": "1.50m3/day"
+        }
+      ],
+      "export_storage": "8.0t Explosives; 6.5t Mixed waste; 11t Hazardous waste",
+      "import_storage": "10t Chemicals; 50t Gravel",
+      "pollution_wiki_value": "10.99",
+      "electricity_consumption_mwh_per_day": 3.0,
+      "wiki_conflict_note": "Dedicated page infobox lists 1.2t explosives output (used); the stats table on the same dedicated page lists 1.1t.",
+      "buildings_table_values": {
+        "workers": 75,
+        "production": [
+          {
+            "resource": "Explosives",
+            "amount": 1.2,
+            "unit": "t",
+            "raw": "1.2 t of"
+          }
+        ],
+        "consumption": "0.75 t Chemicals; 2.6 t Gravel",
+        "export_storage": "8.0 t Explosives",
+        "import_storage": "10 t Chemicals; 50 t Gravel"
+      }
+    },
+    {
+      "id": "gravel_processing_plant",
+      "name": "Gravel processing plant (large)",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Gravel_processing_plant",
+      "workers": 15,
+      "outputs": [
+        {
+          "resource": "Gravel",
+          "amount": 82.0,
+          "unit": "t",
+          "raw": "82t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Quarried stone",
+          "amount": 120.0,
+          "unit": "t",
+          "raw": "120t"
+        }
+      ],
+      "export_storage": "380t Gravel",
+      "import_storage": "20t Quarried stone",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "24",
+      "electricity_consumption_mwh_per_day": 24.0,
+      "water_consumption_m3_per_day": 0.3,
+      "pollution_wiki_value": "12.60",
+      "buildings_table_values": {
+        "workers": 15,
+        "production": [
+          {
+            "resource": "Gravel",
+            "amount": 82.5,
+            "unit": "t",
+            "raw": "82.5 t of"
+          }
+        ],
+        "consumption": "120 t Quarried stone; 0.4 MW",
+        "export_storage": "145 t Aggregate",
+        "import_storage": "10 t Aggregate"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output gravel: 82.0 vs table 82.5"
+    },
+    {
+      "id": "gravel_processing_plant_small",
+      "name": "Small gravel processing plant",
+      "category": "construction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Gravel_processing_plant",
+      "workers": 5,
+      "outputs": [
+        {
+          "resource": "Gravel",
+          "amount": 27.0,
+          "unit": "t",
+          "raw": "27t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Quarried stone",
+          "amount": 40.0,
+          "unit": "t",
+          "raw": "40t"
+        }
+      ],
+      "export_storage": "145t Gravel",
+      "import_storage": "10t Quarried stone",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "9.2",
+      "electricity_consumption_mwh_per_day": 9.2,
+      "water_consumption_m3_per_day": 0.1,
+      "pollution_wiki_value": "9.30",
+      "wiki_conflict_note": "Second infobox on the Gravel processing plant page; not listed separately in the Buildings statistics table."
+    },
+    {
+      "id": "gravel_quarry",
+      "name": "Gravel quarry",
+      "category": "extraction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Gravel_quarry",
+      "workers": 40,
+      "outputs": [
+        {
+          "resource": "Quarried stone",
+          "amount": 140.0,
+          "unit": "t",
+          "raw": "140 t (3.5 t per worker x 40 workers)"
+        }
+      ],
+      "inputs": [],
+      "export_storage": "0.5t Quarried stone",
+      "import_storage": "10t Fuel",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "9.8",
+      "electricity_consumption_mwh_per_day": 9.8,
+      "pollution_wiki_value": "2",
+      "output_per_worker_t": 3.5,
+      "buildings_table_values": {
+        "workers": 40,
+        "production": "140 t quarried stone; (3.5 t per worker)",
+        "consumption": "living factor 0.2 ; heating factor 0.2",
+        "export_storage": "0.5 t aggregate",
+        "import_storage": "-"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output quarried stone: 140.0 vs table None"
+    },
+    {
+      "id": "gravel_quarry_large",
+      "name": "Gravel quarry (100 workers, patch 0.9.0)",
+      "category": "extraction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Gravel_quarry",
+      "workers": 100,
+      "outputs": [
+        {
+          "resource": "Quarried stone",
+          "amount": 350.0,
+          "unit": "t",
+          "raw": "3.5t daily per worker x 100 workers"
+        }
+      ],
+      "inputs": [],
+      "export_storage": "0.5t Quarried stone",
+      "import_storage": "30t Fuel",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "23",
+      "electricity_consumption_mwh_per_day": 23.0,
+      "pollution_wiki_value": "4.10",
+      "output_per_worker_t": 3.5,
+      "wiki_conflict_note": "Second infobox on the Gravel quarry page (100 workers); output computed as 3.5 t/worker x 100 workers."
+    },
+    {
+      "id": "coal_mine",
+      "name": "Coal mine",
+      "category": "extraction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Coal_mine",
+      "workers": 220,
+      "outputs": [
+        {
+          "resource": "Coal ore",
+          "amount": 924.0,
+          "unit": "t",
+          "raw": "4.2 t per worker x 220 workers"
+        }
+      ],
+      "output_per_worker_t": 4.2,
+      "inputs": [],
+      "note": "Actual mine output = listed max x resource quality at the location (Buildings page, Mines table note).",
+      "buildings_table_values": {
+        "workers": 220,
+        "production": "924 t coal ore; (4.2 t per worker)",
+        "consumption": "lighting factor 1.3 ; living factor 1.4",
+        "export_storage": "20 t aggregate",
+        "import_storage": "-"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output coal ore: 924.0 vs table None"
+    },
+    {
+      "id": "iron_mine",
+      "name": "Iron mine",
+      "category": "extraction",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Iron_mine",
+      "workers": 250,
+      "outputs": [
+        {
+          "resource": "Iron ore",
+          "amount": 1000.0,
+          "unit": "t",
+          "raw": "4.0 t per worker x 250 workers"
+        }
+      ],
+      "output_per_worker_t": 4.0,
+      "inputs": [],
+      "note": "Actual mine output = listed max x resource quality at the location (Buildings page, Mines table note).",
+      "buildings_table_values": {
+        "workers": 250,
+        "production": "1000 t iron ore; (4 t per worker)",
+        "consumption": "lighting factor 1.3 ; living factor 1.5",
+        "export_storage": "20 t aggregate",
+        "import_storage": "-"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output iron ore: 1000.0 vs table None"
+    },
+    {
+      "id": "woodcutting_post",
+      "name": "Woodcutting post",
+      "category": "wood",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Woodcutting_Post",
+      "workers": 30,
+      "outputs": [
+        {
+          "resource": "Wood",
+          "amount": 189.0,
+          "unit": "t",
+          "raw": "6.3t per worker x 30 workers"
+        }
+      ],
+      "inputs": [],
+      "export_storage": "50t open storage",
+      "import_storage": null,
+      "electricity_wiki_field": "electricity",
+      "electricity_wiki_value": "3.0\n}}",
+      "electricity_consumption_mwh_per_day": 3.0,
+      "output_per_worker_t": 6.3,
+      "buildings_table_values": {
+        "workers": 30,
+        "production": "187.5 t wood; (6.25 t per worker)",
+        "consumption": "lighting factor 0.6 ; living factor 0.2 ; heating factor0.2",
+        "export_storage": "50 t open",
+        "import_storage": "- |}"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output wood: 189.0 vs table None"
+    },
+    {
+      "id": "sawmill",
+      "name": "Sawmill",
+      "category": "wood",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Sawmill",
+      "workers": 20,
+      "outputs": [
+        {
+          "resource": "Boards",
+          "amount": 140.0,
+          "unit": "t",
+          "raw": "140t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Wood",
+          "amount": 180.0,
+          "unit": "t",
+          "raw": "180t"
+        }
+      ],
+      "export_storage": "60t open storage",
+      "import_storage": "60t open storage",
+      "electricity_wiki_field": "electricity",
+      "electricity_wiki_value": "1.6",
+      "electricity_consumption_mwh_per_day": 1.6,
+      "pollution_wiki_value": "1.20\n}}",
+      "buildings_table_values": {
+        "workers": 20,
+        "production": [
+          {
+            "resource": "Boards",
+            "amount": 140.0,
+            "unit": "t",
+            "raw": "140 t of"
+          }
+        ],
+        "consumption": "180 t Wood; 0.027 MW",
+        "export_storage": "50 t Open storage",
+        "import_storage": "60 t Open storage"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "fabric_factory",
+      "name": "Fabric factory",
+      "category": "clothing",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Fabric_factory",
+      "workers": 100,
+      "outputs": [
+        {
+          "resource": "Fabric",
+          "amount": 5.0,
+          "unit": "t",
+          "raw": "5.0t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Crops",
+          "amount": 20.0,
+          "unit": "t",
+          "raw": "20t"
+        },
+        {
+          "resource": "Chemicals",
+          "amount": 0.5,
+          "unit": "t",
+          "raw": "0.50t"
+        }
+      ],
+      "export_storage": "Warehouse 10t",
+      "import_storage": "Warehouse 32t Warehouse 12t",
+      "electricity_wiki_field": "electricity",
+      "electricity_wiki_value": "0.18",
+      "electricity_consumption_mwh_per_day": 0.18,
+      "pollution_wiki_value": "8.20\n}}",
+      "buildings_table_values": {
+        "workers": 100,
+        "production": [
+          {
+            "resource": "Fabric",
+            "amount": 5.0,
+            "unit": "t",
+            "raw": "5 t of"
+          }
+        ],
+        "consumption": "20 t Crops; 0.5 t Chemicals; 0.18 MW",
+        "export_storage": "15 t Warehouse",
+        "import_storage": "40 t Warehouse"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "clothing_factory",
+      "name": "Clothing factory",
+      "category": "clothing",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Clothing_factory",
+      "workers": 80,
+      "outputs": [
+        {
+          "resource": "Clothes",
+          "amount": 1.2,
+          "unit": "t",
+          "raw": "1.2t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Fabric",
+          "amount": 2.4,
+          "unit": "t",
+          "raw": "2.4t"
+        }
+      ],
+      "export_storage": "Warehouse 7.5t",
+      "import_storage": "Warehouse 21t",
+      "electricity_wiki_field": "electricity_lighting",
+      "electricity_wiki_value": "1.25",
+      "electricity_consumption_mwh_per_day": 1.25,
+      "electricity_factors": {
+        "lighting": 1.25,
+        "living": 1.5
+      },
+      "pollution_wiki_value": "4.40\n}}",
+      "buildings_table_values": {
+        "workers": 80,
+        "production": [
+          {
+            "resource": "Clothes",
+            "amount": 1.2,
+            "unit": "t",
+            "raw": "1.2 t of"
+          }
+        ],
+        "consumption": "2.4 t Fabric; lighting factor 1.25; living factor 1.5",
+        "export_storage": "15 t Warehouse",
+        "import_storage": "30 t Warehouse"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "coal_ore_processing_plant",
+      "name": "Coal ore processing plant",
+      "category": "coal",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Coal_ore_processing_plant",
+      "workers": 15,
+      "outputs": [
+        {
+          "resource": "Coal",
+          "amount": 120.0,
+          "unit": "t",
+          "raw": "120t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Coal ore",
+          "amount": 210.0,
+          "unit": "t",
+          "raw": "210t"
+        }
+      ],
+      "export_storage": "25t Coal",
+      "import_storage": "25t Coal ore",
+      "electricity_consumption_mwh_per_day": 15.0,
+      "buildings_table_values": {
+        "workers": 15,
+        "production": [
+          {
+            "resource": "Coal",
+            "amount": 120.0,
+            "unit": "t",
+            "raw": "120 t of"
+          }
+        ],
+        "consumption": "210 t Coal ore; 0.25 MW",
+        "export_storage": "25 t Aggregate",
+        "import_storage": "25 t Aggregate"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "oil_refinery",
+      "name": "Oil refinery",
+      "category": "oil",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Oil_refinery",
+      "workers": 500,
+      "outputs": [
+        {
+          "resource": "Fuel",
+          "amount": 125.0,
+          "unit": "t",
+          "raw": "125t"
+        },
+        {
+          "resource": "Bitumen",
+          "amount": 75.0,
+          "unit": "t",
+          "raw": "75t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Oil",
+          "amount": 250.0,
+          "unit": "t",
+          "raw": "250t"
+        }
+      ],
+      "export_storage": null,
+      "import_storage": "Liquid 450t",
+      "electricity_wiki_field": "electricity consumption",
+      "electricity_wiki_value": "0.21",
+      "electricity_consumption_mwh_per_day": 0.21,
+      "pollution_wiki_value": "34.20\n}}",
+      "buildings_table_values": {
+        "workers": 500,
+        "production": [
+          {
+            "resource": "Fuel",
+            "amount": 125.0,
+            "unit": "t",
+            "raw": "125 t of"
+          },
+          {
+            "resource": "Bitumen",
+            "amount": 75.0,
+            "unit": "t",
+            "raw": "75 t of"
+          }
+        ],
+        "consumption": "250 t Oil; 0.21 MW",
+        "export_storage": "340 t Fuel; 250 t Bitumen",
+        "import_storage": "450 t Oil"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "pumpjack",
+      "name": "Pumpjack (oil rig)",
+      "category": "oil",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Pumpjack",
+      "workers": 0,
+      "outputs": [
+        {
+          "resource": "Oil",
+          "amount": 7.0,
+          "unit": "t",
+          "raw": "7.0t"
+        }
+      ],
+      "inputs": [],
+      "export_storage": "Liquid 15t",
+      "import_storage": null,
+      "electricity_wiki_field": "electricity",
+      "electricity_wiki_value": "0.065",
+      "electricity_consumption_mwh_per_day": 0.065,
+      "pollution_wiki_value": "4.00\n}}",
+      "buildings_table_values": {
+        "workers": null,
+        "production": "7 t oil",
+        "consumption": "0.065 MW",
+        "export_storage": "15 t tank",
+        "import_storage": "-"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output oil: 7.0 vs table None"
+    },
+    {
+      "id": "iron_ore_processing_plant",
+      "name": "Iron ore processing plant",
+      "category": "steel",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Iron_ore_processing_plant",
+      "workers": 15,
+      "outputs": [
+        {
+          "resource": "Iron",
+          "amount": 105.0,
+          "unit": "t",
+          "raw": "105t/day"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Iron ore",
+          "amount": 225.0,
+          "unit": "t",
+          "raw": "225t per workday"
+        }
+      ],
+      "electricity_consumption_mwh_per_day": 17.0,
+      "water_consumption_m3_per_day": 0.3,
+      "export_storage": "Iron 25 t",
+      "import_storage": "Iron ore 25 t",
+      "buildings_table_values": {
+        "workers": 15,
+        "production": [
+          {
+            "resource": "Iron",
+            "amount": 105.0,
+            "unit": "t",
+            "raw": "105 t of"
+          }
+        ],
+        "consumption": "225 t Iron ore; 0.28 MW",
+        "export_storage": "25 t Aggregate",
+        "import_storage": "25 t Aggregate"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "nuclear_power_plant_single",
+      "name": "Single reactor nuclear power plant",
+      "category": "power",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Nuclear_power_plant",
+      "workers_raw": "40 workers, 20 engineers",
+      "workers": 40,
+      "engineers": 20,
+      "outputs": [
+        {
+          "resource": "Power",
+          "amount": 4680.0,
+          "unit": "MWh",
+          "raw": "4680 MWh"
+        },
+        {
+          "resource": "Nuclear waste",
+          "amount": 0.02,
+          "unit": "t",
+          "raw": "0.02t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Nuclear fuel",
+          "amount": 0.04,
+          "unit": "t",
+          "raw": "0.04t"
+        }
+      ],
+      "buildings_table_values": {
+        "workers": 40,
+        "production": [
+          {
+            "resource": "Nuclear waste",
+            "amount": 0.02,
+            "unit": "t",
+            "raw": "0.02 t of"
+          }
+        ],
+        "consumption": "0.04 t Nuclear fuel",
+        "export_storage": "91 m2 for Containers",
+        "import_storage": "91 m2 for Containers"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "nuclear_power_plant_twin",
+      "name": "Twin reactor nuclear power plant",
+      "category": "power",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Nuclear_power_plant",
+      "workers_raw": "80 workers, 40 engineers",
+      "workers": 80,
+      "engineers": 40,
+      "outputs": [
+        {
+          "resource": "Power",
+          "amount": 9360.0,
+          "unit": "MWh",
+          "raw": "9360 MWh"
+        },
+        {
+          "resource": "Nuclear waste",
+          "amount": 0.04,
+          "unit": "t",
+          "raw": "0.04t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Nuclear fuel",
+          "amount": 0.08,
+          "unit": "t",
+          "raw": "0.08t"
+        }
+      ],
+      "buildings_table_values": {
+        "workers": 80,
+        "production": [
+          {
+            "resource": "Nuclear waste",
+            "amount": 0.04,
+            "unit": "t",
+            "raw": "0.04 t of"
+          }
+        ],
+        "consumption": "0.08 t Nuclear fuel",
+        "export_storage": "88 m2 for Containers",
+        "import_storage": "88 m2 for Containers"
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "livestock_farm",
+      "name": "Livestock farm",
+      "category": "food",
+      "source_type": "dedicated_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Farming#Farms",
+      "workers": 50,
+      "outputs": [
+        {
+          "resource": "Livestock",
+          "amount": 10.0,
+          "unit": "t",
+          "raw": "Livestock 10t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Crops",
+          "amount": 20.0,
+          "unit": "t",
+          "raw": "Crops 20t"
+        },
+        {
+          "resource": "Water",
+          "amount": 12.0,
+          "unit": "m3",
+          "raw": "Water 12m3 (plus 2.30m3/day)"
+        }
+      ],
+      "export_storage": "Livestock 26t",
+      "import_storage": "Crops 60t",
+      "corroboration": "Livestock resource page: 2t crops per 1t livestock, max 10.0t per livestock farm.",
+      "buildings_table_values": {
+        "workers": 50,
+        "production": [
+          {
+            "resource": "Livestock",
+            "amount": 5.0,
+            "unit": "t",
+            "raw": "5 t of"
+          }
+        ],
+        "consumption": "10 t Crops; lighting factor 1.3; heating factor 2.0",
+        "export_storage": "35 t Livestock",
+        "import_storage": "75 t Warehouse"
+      },
+      "wiki_conflict_note": "Dedicated page used; Buildings table differs: output livestock: 10.0 vs table 5.0; input crops: 20.0 vs table 10.0"
+    },
+    {
+      "id": "plastics_factory",
+      "name": "Plastics factory",
+      "category": "chemicals",
+      "source_type": "resource_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Plastics#Production",
+      "workers": 100,
+      "outputs": [
+        {
+          "resource": "Plastics",
+          "amount": 6.6,
+          "unit": "t",
+          "raw": "6.6t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Oil",
+          "amount": 26.994,
+          "unit": "t",
+          "raw": "4.09t oil per 1t plastics x 6.6t"
+        },
+        {
+          "resource": "Chemicals",
+          "amount": 2.97,
+          "unit": "t",
+          "raw": "0.45t chemicals per 1t plastics x 6.6t"
+        }
+      ],
+      "input_ratio_note": "Plastics resource page: '4,09t' of oil and 0.45t chemicals per 1t of plastics; inputs derived = ratio x 6.6t.",
+      "export_storage": "50 t Warehouse",
+      "import_storage": "30 t Warehouse; 50 t Oil tank",
+      "buildings_table_values": {
+        "workers": 100,
+        "production": [
+          {
+            "resource": "Plastics",
+            "amount": 15.0,
+            "unit": "t",
+            "raw": "15 t of"
+          }
+        ],
+        "consumption": "10 t Chemicals; 35 t Oil; 0.22 MW"
+      },
+      "wiki_conflict_note": "Plastics resource page lists 6.6t/day max output (used); Buildings table lists 15t (with 10t chemicals and 35t oil). The dedicated Plastics factory page has no stats."
+    },
+    {
+      "id": "slaughterhouse",
+      "name": "Slaughterhouse",
+      "category": "food",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 50,
+      "workers_raw": "50",
+      "outputs": [
+        {
+          "resource": "Livestock",
+          "amount": 125.0,
+          "unit": "t",
+          "raw": "125 t of"
+        }
+      ],
+      "outputs_raw": null,
+      "inputs": [
+        {
+          "resource": "Livestock",
+          "amount": 250.0,
+          "unit": "t",
+          "raw": "250 t of"
+        }
+      ],
+      "consumption_raw": "250 t Livestock; living factor 1.5",
+      "export_storage": "5 t Meat",
+      "import_storage": "10 t Livestock",
+      "power_mw_listed": null,
+      "electricity_factors": {
+        "living": 1.5
+      },
+      "wiki_table_values_exact": {
+        "workers": "50",
+        "production": "Livestock 125 t",
+        "consumption": "Livestock 250 t; living factor 1.5",
+        "export_storage": "Meat 5 t",
+        "import_storage": "Livestock 10 t"
+      },
+      "wiki_conflict_note": "Garbled Livestock/Meat label in the Hooded Horse Buildings table: the Slaughterhouse row lists Production 'Livestock 125 t' and Consumption 'Livestock 250 t', which is internally inconsistent (a slaughterhouse turns livestock into meat, and 125 t output from 250 t input would exceed 100% yield). Values are recorded exactly as the wiki table shows them; do not treat 125 t as verified meat output. Export storage is Meat (5 t). The Slaughterhouse has no dedicated wiki page."
+    },
+    {
+      "id": "electrical_components_factory",
+      "name": "Electrical Components Factory",
+      "category": "electronics",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 150,
+      "workers_raw": "150",
+      "outputs": [
+        {
+          "resource": "Electronic components",
+          "amount": 3.75,
+          "unit": "t",
+          "raw": "3.75 t of"
+        }
+      ],
+      "outputs_raw": null,
+      "inputs": [
+        {
+          "resource": "Plastics",
+          "amount": 1.5,
+          "unit": "t",
+          "raw": "1.5 t of"
+        },
+        {
+          "resource": "Steel",
+          "amount": 1.5,
+          "unit": "t",
+          "raw": "1.5 t of"
+        },
+        {
+          "resource": "Chemicals",
+          "amount": 1.2,
+          "unit": "t",
+          "raw": "1.2 t of"
+        }
+      ],
+      "consumption_raw": "1.5 t Plastics; 1.5 t Steel; 1.2 t Chemicals; living factor 1.4",
+      "export_storage": "20 t Warehouse",
+      "import_storage": "15 t Plastics; 15 t Steel; 15 t Chemicals",
+      "power_mw_listed": null,
+      "electricity_factors": {
+        "living": 1.4
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "electronics_assembly_hall",
+      "name": "Electronics Assembly Hall",
+      "category": "electronics",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 150,
+      "workers_raw": "150",
+      "outputs": [
+        {
+          "resource": "Electronics",
+          "amount": 4.5,
+          "unit": "t",
+          "raw": "4.5 t of"
+        }
+      ],
+      "outputs_raw": null,
+      "inputs": [
+        {
+          "resource": "Electronic components",
+          "amount": 1.5,
+          "unit": "t",
+          "raw": "1.5 t of"
+        },
+        {
+          "resource": "Plastics",
+          "amount": 2.25,
+          "unit": "t",
+          "raw": "2.25 t of"
+        },
+        {
+          "resource": "Mechanical components",
+          "amount": 1.5,
+          "unit": "t",
+          "raw": "1.5 t of"
+        }
+      ],
+      "consumption_raw": "1.5 t Electronic components; 2.25 t Plastics; 1.5 t Mechanical components; living factor 1.2",
+      "export_storage": "70 t Warehouse",
+      "import_storage": "20 t Mechanical components; 15 t Electronic components; 20 t Plastics",
+      "power_mw_listed": null,
+      "electricity_factors": {
+        "living": 1.2
+      },
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "bauxite_processing_plant",
+      "name": "Bauxite processing plant",
+      "category": "aluminium",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 15,
+      "workers_raw": "15",
+      "outputs": [
+        {
+          "resource": "Bauxite",
+          "amount": 75.0,
+          "unit": "t",
+          "raw": "75 t of"
+        }
+      ],
+      "outputs_raw": null,
+      "inputs": [
+        {
+          "resource": "Raw bauxite",
+          "amount": 125.0,
+          "unit": "t",
+          "raw": "125t of"
+        }
+      ],
+      "consumption_raw": "125t Raw bauxite; 0.05 MW",
+      "export_storage": "25 t Aggregate",
+      "import_storage": "25 t Aggregate",
+      "power_mw_listed": 0.05,
+      "electricity_factors": {},
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "aluminium_plant",
+      "name": "Aluminium plant",
+      "category": "aluminium",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 370,
+      "workers_raw": "370",
+      "outputs": [
+        {
+          "resource": "Aluminium",
+          "amount": 30.0,
+          "unit": "t",
+          "raw": "30 t of"
+        }
+      ],
+      "outputs_raw": null,
+      "inputs": [
+        {
+          "resource": "Aluminium oxide",
+          "amount": 52.0,
+          "unit": "t",
+          "raw": "52 t of"
+        },
+        {
+          "resource": "Chemicals",
+          "amount": 2.5,
+          "unit": "t",
+          "raw": "2.5 t of"
+        }
+      ],
+      "consumption_raw": "52 t Aluminium oxide; 2.5 t Chemicals; 2.35 MW",
+      "export_storage": "280 t Aluminium",
+      "import_storage": "13 t Chemicals; 150 t Aluminium oxide",
+      "power_mw_listed": 2.35,
+      "electricity_factors": {},
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "coal_power_plant",
+      "name": "Coal power plant",
+      "category": "power",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 20,
+      "workers_raw": "20",
+      "outputs": [],
+      "outputs_raw": "1400 MWh",
+      "inputs": [
+        {
+          "resource": "Coal",
+          "amount": 24.0,
+          "unit": "t",
+          "raw": "24 t of"
+        }
+      ],
+      "consumption_raw": "24 t Coal",
+      "export_storage": "-",
+      "import_storage": "100 t Coal",
+      "power_mw_listed": null,
+      "electricity_factors": {},
+      "wattage": "23 MW",
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "gas_power_plant",
+      "name": "Gas power plant",
+      "category": "power",
+      "source_type": "buildings_table",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Buildings#Statistics_Overview",
+      "workers": 15,
+      "workers_raw": "15",
+      "outputs": [],
+      "outputs_raw": "1050 MWh",
+      "inputs": [
+        {
+          "resource": "Oil",
+          "amount": 8.8,
+          "unit": "t",
+          "raw": "8.8 t of"
+        }
+      ],
+      "consumption_raw": "8.8 t Oil",
+      "export_storage": "-",
+      "import_storage": "200 t Oil",
+      "power_mw_listed": null,
+      "electricity_factors": {},
+      "wattage": "17 MW",
+      "wiki_conflict_note": null
+    },
+    {
+      "id": "mechanical_components_factory",
+      "name": "Mechanical components factory",
+      "category": "engineering",
+      "source_type": "resource_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Mechanical_components#Production",
+      "workers": 150,
+      "outputs": [
+        {
+          "resource": "Mechanical components",
+          "amount": 15.0,
+          "unit": "t",
+          "raw": "15 t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Steel",
+          "amount": 22.0,
+          "unit": "t",
+          "raw": "22 t"
+        }
+      ],
+      "export_storage": "35 t Warehouse",
+      "import_storage": "40 t Open storage",
+      "buildings_table_values": {
+        "workers": 150,
+        "production": [
+          {
+            "resource": "Mechanical components",
+            "amount": 15.0,
+            "unit": "t",
+            "raw": "15 t of"
+          }
+        ],
+        "consumption": "22.5 t Steel; lighting factor 1.2; living factor 1.8",
+        "export_storage": "35 t Warehouse",
+        "import_storage": "40 t Open storage"
+      },
+      "wiki_conflict_note": "Mechanical components resource page used; Dedicated page used; Buildings table differs: input steel: 22.0 vs table 22.5"
+    },
+    {
+      "id": "alumina_plant",
+      "name": "Alumina plant",
+      "category": "aluminium",
+      "source_type": "resource_page",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Aluminium_oxide#Production",
+      "workers": 370,
+      "outputs": [
+        {
+          "resource": "Aluminium oxide",
+          "amount": 33.0,
+          "unit": "t",
+          "raw": "33t"
+        }
+      ],
+      "inputs": [
+        {
+          "resource": "Bauxite",
+          "amount": 77.0,
+          "unit": "t",
+          "raw": "77t"
+        },
+        {
+          "resource": "Chemicals",
+          "amount": 2.6,
+          "unit": "t",
+          "raw": "2.6t"
+        }
+      ],
+      "export_storage": "220 t Open storage",
+      "import_storage": "100 t Bauxite; 100 t Coal; 10 t Chemicals",
+      "buildings_table_values": {
+        "workers": 370,
+        "production": [
+          {
+            "resource": "Aluminium oxide",
+            "amount": 33.0,
+            "unit": "t",
+            "raw": "33 t of"
+          }
+        ],
+        "consumption": "77 t Bauxite; 29 t Coal; 2.6 t Chemicals; 0.2 MW"
+      },
+      "wiki_conflict_note": "Aluminium oxide resource page lists bauxite 77t + chemicals 2.6t -> 33t (used); Buildings table additionally lists Coal 29t consumption."
+    }
+  ],
+  "farming": {
+    "fields": [
+      {
+        "name": "Small field",
+        "area_ha": 0.36,
+        "yield_t_at_100pct_fertility": 33,
+        "workers_listed": 75,
+        "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Farming#Fields"
+      },
+      {
+        "name": "Medium field",
+        "area_ha": 1.57,
+        "yield_t_at_100pct_fertility": 100,
+        "workers_listed": 150,
+        "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Farming#Fields"
+      },
+      {
+        "name": "Big field",
+        "area_ha": 4.81,
+        "yield_t_at_100pct_fertility": 300,
+        "workers_listed": 250,
+        "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Farming#Fields"
+      }
+    ],
+    "yield_basis": "Yield on 100% fertility (Farming page field table)",
+    "seasons": {
+      "planting_window": "February 22 - May 22 (spring), when seasons are enabled",
+      "harvests_per_year_with_seasons": 1,
+      "winter_wither_deadline": "November 22: harvested crops left in the field wither",
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Seasons"
+    },
+    "farms": [
+      {
+        "name": "Small farm",
+        "vehicle_slots": 6,
+        "crops_storage_t": 40
+      },
+      {
+        "name": "Medium farm",
+        "vehicle_slots": 12,
+        "crops_storage_t": 76
+      },
+      {
+        "name": "Large farm",
+        "vehicle_slots": 30,
+        "crops_storage_t": 144
+      }
+    ],
+    "grain_storage_t": 800,
+    "livestock_hall_range_storage_t": 225,
+    "outdated_note": "The Buildings page \"Fields\" statistics table is marked outdated by the wiki (pre-seasons) and is not used."
+  },
+  "citizens": {
+    "food": {
+      "amount_kg_per_free_time_period": 1.5,
+      "amount_t_per_free_time_period": 0.0015,
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Citizens#Satiety",
+      "source_quote": "Every free time period, a citizen requires 1.5kg (0.0015t) of food from a store."
+    },
+    "schedule": {
+      "work_shift_hours": 8,
+      "free_time_hours": 16,
+      "source_page": "https://wiki.hoodedhorse.com/Workers_Resources_Soviet_Republic/Citizens",
+      "note": "Adult citizen: 8 hours work followed by 16 hours free time."
+    },
+    "meat": {
+      "wiki_statement": "Citizens also occasionally want to buy meat, about once every two free time periods.",
+      "user_configurable": true,
+      "default_kg_per_free_time_period": null,
+      "note": "Wiki gives no kg amount for meat; expose as user input."
+    },
+    "clothes": {
+      "user_configurable": true,
+      "default_kg_per_free_time_period": null,
+      "note": "Wiki gives no per-citizen clothes amount; expose as user input."
+    },
+    "alcohol": {
+      "user_configurable": true,
+      "default_kg_per_free_time_period": null,
+      "note": "Wiki gives no per-citizen alcohol amount; expose as user input."
+    },
+    "electronics": {
+      "user_configurable": true,
+      "default_kg_per_free_time_period": null,
+      "note": "Wiki gives no per-citizen electronics amount; expose as user input."
+    }
+  },
+  "resources_listed_on_wiki": [
+    "Gravel",
+    "Quarried stone",
+    "Coal",
+    "Coal ore",
+    "Iron",
+    "Iron ore",
+    "Bauxite",
+    "Raw bauxite",
+    "Uranium ore",
+    "Metal scrap",
+    "Aluminium scrap",
+    "Construction waste",
+    "Steel",
+    "Prefab panels",
+    "Bricks",
+    "Wood",
+    "Boards",
+    "Aluminium",
+    "Uranium oxide",
+    "Plastic waste",
+    "Crops",
+    "Chemicals",
+    "Fabrics",
+    "Clothes",
+    "Alcohol",
+    "Food",
+    "Plastics",
+    "Mechanical components",
+    "Electro components",
+    "Electronics",
+    "Explosives",
+    "Oil",
+    "Fuel",
+    "Bitumen",
+    "Liquid fertiliser",
+    "Fertiliser",
+    "Mixed waste",
+    "Hazardous waste",
+    "Biological waste",
+    "Aluminium oxide",
+    "Asphalt",
+    "Cement",
+    "Concrete",
+    "Livestock",
+    "Meat",
+    "Nuclear fuel",
+    "Nuclear waste",
+    "Electricity",
+    "Sewage",
+    "Water",
+    "UF6"
+  ]
+}
