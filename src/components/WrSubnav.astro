@@ -1,0 +1,22 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/workers-and-resources/', label: 'Overview' },
+  { href: '/workers-and-resources/production-calculator/', label: 'Production chain' },
+  { href: '/workers-and-resources/food-farm-calculator/', label: 'Food & farms' },
+  { href: '/workers-and-resources/profit-calculator/', label: 'Border profit' },
+];
+---
+<nav class="mb-6 flex flex-wrap gap-2">
+  {links.map((l) => (
+    <a
+      href={l.href}
+      class:list={[
+        'rounded-full border px-3 py-1 text-sm no-underline',
+        path === l.href ? 'border-[#f0b429] bg-[#f0b429]/15 text-[#f0b429]' : 'border-[#2a3a55] text-[#c5d0e0] hover:border-[#f0b429]',
+      ]}
+    >
+      {l.label}
+    </a>
+  ))}
+</nav>

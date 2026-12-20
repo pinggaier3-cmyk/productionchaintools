@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WrSubnav from '../../../components/WrSubnav.astro';
+import FaqList from '../../../components/FaqList.astro';
+import ProductionCalculator from '../../../components/wr/ProductionCalculator';
+import { WR_CHAINS, getWrChain } from '../../../lib/wr/chains';
+import { wrBuildingById } from '../../../lib/wr/data';
+
+export function getStaticPaths() {
+  return WR_CHAINS.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const chain = getWrChain(slug!);
+if (!chain) throw new Error(`Unknown chain ${slug}`);
+const building = wrBuildingById.get(chain.targetBuildingId);
+---
+<BaseLayout
+  title={`${chain.title} — Workers & Resources calculator`}
+  description={chain.summary}
+  path={`/workers-and-resources/chains/${chain.slug}/`}
+  faqs={chain.faqs}
+  appName={chain.title}
+>
+  <WrSubnav />
+  <h1 class="text-3xl font-semibold">{chain.title}</h1>
+  <p class="mt-3 max-w-3xl text-[#c5d0e0]">{chain.summary}</p>
+  {building?.wiki_conflict_note && (
+    <p class="mt-4 rounded-md border border-[#f0b429]/40 bg-[#f0b429]/10 px-3 py-2 text-sm text-[#ffd56a]">
+      Wiki conflict: {building.wiki_conflict_note}
+    </p>
+  )}
+  <div class="mt-6">
+    <ProductionCalculator
+      client:load
+      initialBuildingId={chain.targetBuildingId}
+      initialResource={chain.targetResource}
+      initialDailyOutput={chain.dailyOutput}
+    />
+  </div>
+  {building && (
+    <section class="mt-10">
+      <h2 class="mb-3 text-xl font-semibold text-[#f0b429]">Verified building stats</h2>
+      <div class="panel table-scroll overflow-x-auto">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-[#182338] text-[#f0b429]">
+            <tr>
+              <th class="px-3 py-2">Building</th>
+              <th class="px-3 py-2">Workers</th>
+              <th class="px-3 py-2">Inputs</th>
+              <th class="px-3 py-2">Outputs</th>
+              <th class="px-3 py-2">Power</th>
+              <th class="px-3 py-2">Water</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-[#2a3a55]">
+              <td class="px-3 py-2">{building.name}</td>
+              <td class="px-3 py-2">{building.workers}</td>
+              <td class="px-3 py-2">{building.inputs.map((i) => `${i.amount} ${i.unit} ${i.resource}`).join(', ') || 'none listed'}</td>
+              <td class="px-3 py-2">{building.outputs.map((o) => `${o.amount} ${o.unit} ${o.resource}`).join(', ') || building.outputs_raw || 'none listed'}</td>
+              <td class="px-3 py-2">{building.electricity_consumption_mwh_per_day != null ? `${building.electricity_consumption_mwh_per_day} MWh/day` : building.power_mw_listed != null ? `${building.power_mw_listed} MW` : building.wattage ?? 'not listed'}</td>
+              <td class="px-3 py-2">{building.water_consumption_m3_per_day != null ? `${building.water_consumption_m3_per_day} m³/day` : 'not listed'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-sm text-[#c5d0e0]">Storage: export {building.export_storage ?? '—'}; import {building.import_storage ?? '—'}</p>
+      {building.source_page && <p class="mt-2 text-sm"><a class="break-all text-[#f0b429]" href={building.source_page}>{building.source_page}</a></p>}
+    </section>
+  )}
+  <section class="mt-10">
+    <h2 class="mb-3 text-xl font-semibold text-[#f0b429]">Formula walkthrough</h2>
+    <ol class="list-decimal space-y-2 pl-5 text-sm text-[#c5d0e0]">
+      {chain.walkthrough.map((step) => <li>{step}</li>)}
+    </ol>
+  </section>
+  <FaqList faqs={chain.faqs} />
+</BaseLayout>

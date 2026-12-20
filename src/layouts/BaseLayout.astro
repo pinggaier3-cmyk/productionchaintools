@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Faq { q: string; a: string }
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  faqs?: Faq[];
+  appName?: string;
+}
+const { title, description, path, faqs, appName } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead title={title} description={description} path={path} faqs={faqs} appName={appName} />
+  </head>
+  <body>
+    <Header />
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

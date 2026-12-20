@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Vic3Subnav from '../../components/Vic3Subnav.astro';
+import BuildingCalculator from '../../components/vic3/BuildingCalculator';
+---
+<BaseLayout
+  title="Victoria 3 Building Profit & Economy of Scale Calculator"
+  description="Calculate Victoria 3 v1.15 building throughput, goods balance, wages, and Economy of Scale for all 19 verified core buildings."
+  path="/victoria-3/building-calculator/"
+  appName="Victoria 3 Building Calculator"
+>
+  <Vic3Subnav />
+  <h1 class="text-3xl font-semibold">Building profit, goods balance & Economy of Scale</h1>
+  <p class="mt-3 max-w-3xl text-[#c5d0e0]">Select production methods, level, Economy of Scale caps, extra throughput, market price modifiers, and average annual wage. Throughput scales goods, not workforce.</p>
+  <div class="mt-6">
+    <BuildingCalculator client:load />
+  </div>
+</BaseLayout>
