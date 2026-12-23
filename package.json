@@ -2,7 +2,7 @@
   "name": "productionchaintools",
   "type": "module",
   "version": "1.0.0",
-  "description": "Unofficial production-chain and economy calculators for Workers & Resources: Soviet Republic, Victoria 3, and Captain of Industry.",
+  "description": "Unofficial production-chain and economy calculators for Workers & Resources: Soviet Republic, Victoria 3, Europa Universalis V, and Captain of Industry.",
   "engines": {
     "node": ">=22.12.0"
   },

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Eu5Subnav from '../../components/Eu5Subnav.astro';
+import ProximityControlCalculator from '../../components/eu5/ProximityControlCalculator';
+---
+<BaseLayout
+  title="EU5 Proximity Calculator & Control Calculator — Patch 1.4.10"
+  description="EU5 proximity calculator and control calculator for Patch 1.4.10. Build a route from capital or a custom source, apply roads, rivers, ports, and sea presence, then read max control and levy effects."
+  path="/europa-universalis-5/proximity-control-calculator/"
+  appName="EU5 Proximity and Control Calculator"
+>
+  <Eu5Subnav />
+  <h1 class="text-3xl font-semibold">EU5 proximity & control calculator</h1>
+  <p class="mt-3 max-w-3xl text-[#c5d0e0]">
+    Start from capital proximity 100 or a bailiff / custom source. Add land, port, sea, lake, and strait hops, then read remaining proximity, max control, tax base, and Patch 1.4 levy scaling.
+  </p>
+  <div class="mt-6">
+    <ProximityControlCalculator client:load />
+  </div>
+</BaseLayout>

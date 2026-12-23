@@ -1,0 +1,23 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/europa-universalis-5/', label: 'Overview' },
+  { href: '/europa-universalis-5/proximity-control-calculator/', label: 'Proximity & control' },
+  { href: '/europa-universalis-5/artillery-siege-calculator/', label: 'Artillery & siege' },
+  { href: '/europa-universalis-5/population-growth-calculator/', label: 'Pop growth' },
+  { href: '/europa-universalis-5/loan-calculator/', label: 'Loans' },
+];
+---
+<nav class="mb-6 flex flex-wrap gap-2">
+  {links.map((l) => (
+    <a
+      href={l.href}
+      class:list={[
+        'rounded-full border px-3 py-1 text-sm no-underline',
+        path === l.href ? 'border-[#7eb6ff] bg-[#7eb6ff]/15 text-[#7eb6ff]' : 'border-[#2a3a55] text-[#c5d0e0] hover:border-[#7eb6ff]',
+      ]}
+    >
+      {l.label}
+    </a>
+  ))}
+</nav>
