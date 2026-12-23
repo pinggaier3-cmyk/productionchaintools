@@ -5,11 +5,12 @@ const links = [
   { href: '/', label: 'Hub' },
   { href: '/workers-and-resources/', label: 'Workers & Resources' },
   { href: '/victoria-3/', label: 'Victoria 3' },
+  { href: '/europa-universalis-5/', label: 'Europa Universalis V' },
   { href: '/about/', label: 'About' },
 ];
 ---
 <header class="border-b border-[#2a3a55] bg-[#0b1220]/90 backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between">
     <a href="/" class="flex items-center gap-3 no-underline">
       <Logo />
       <span class="leading-tight">
@@ -17,7 +18,7 @@ const links = [
         <span class="block text-xs text-[#c5d0e0]">Verified wiki calculators</span>
       </span>
     </a>
-    <nav class="hidden items-center gap-4 text-sm md:flex">
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
       {links.map((l) => (
         <a
           href={l.href}
