@@ -6,6 +6,7 @@ Launch verticals:
 
 - Workers & Resources: Soviet Republic
 - Victoria 3 (v1.15)
+- Captain of Industry (v0.8.8d)
 
 ## Cloudflare Pages
 
@@ -32,9 +33,10 @@ Verified wiki extracts live in `src/data/`:
 
 - `wr_sr_data.json` — Hooded Horse wiki buildings, resources, farms, and citizen food use
 - `vic3_data.json` — Paradox wiki v1.15 buildings, production methods, goods, and Economy of Scale
+- `coi_data.json` — Captain of Industry v0.8.8d items, machines, recipes, and featured chains
 
 Numeric values are unchanged from the verified extracts. MediaWiki storage templates in W&R display fields are sanitized for readability.
 
 ## Disclaimer
 
-This is an unofficial fan-made community tool. It is not affiliated with 3Division, Hooded Horse, or Paradox Interactive.
+This is an unofficial fan-made community tool. It is not affiliated with 3Division, Hooded Horse, Paradox Interactive, or MaFi Games.

@@ -1,0 +1,6 @@
+---
+import RatioGuide from '../../components/coi/RatioGuide.astro';
+import { getCoiPreset } from '../../lib/coi/chains';
+const preset = getCoiPreset('farm-ratios')!;
+---
+<RatioGuide preset={preset} />

@@ -5,6 +5,7 @@ const links = [
   { href: '/', label: 'Hub' },
   { href: '/workers-and-resources/', label: 'Workers & Resources' },
   { href: '/victoria-3/', label: 'Victoria 3' },
+  { href: '/captain-of-industry/', label: 'Captain of Industry' },
   { href: '/about/', label: 'About' },
 ];
 ---
@@ -17,7 +18,7 @@ const links = [
         <span class="block text-xs text-[#c5d0e0]">Verified wiki calculators</span>
       </span>
     </a>
-    <nav class="hidden items-center gap-4 text-sm md:flex">
+    <nav class="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm">
       {links.map((l) => (
         <a
           href={l.href}

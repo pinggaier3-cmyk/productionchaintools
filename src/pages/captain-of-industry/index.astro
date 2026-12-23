@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoiSubnav from '../../components/CoiSubnav.astro';
+import FaqList from '../../components/FaqList.astro';
+import { COI_PRESETS } from '../../lib/coi/chains';
+import { coiData, coiItems, coiMachines, coiRecipes } from '../../lib/coi/data';
+
+const faqs = [
+  {
+    q: 'Which Captain of Industry version do these calculators use?',
+    a: 'All ratios, recipes, and machine stats come from the bundled v0.8.8d extract, cross-checked against the official coigame.com wiki game data for 0.8.8d.',
+  },
+  {
+    q: 'What does “per 60 s” mean?',
+    a: 'The official wiki reports production per 60 seconds of real time, which is one in-game month. The calculator uses that same unit.',
+  },
+  {
+    q: 'Can I share a calculator setup?',
+    a: 'Yes. The calculator writes the selected item and rate into the URL, for example /captain-of-industry/calculator/?item=steel&rate=24.',
+  },
+  {
+    q: 'Is this an official MaFi Games tool?',
+    a: 'No. Production Chain Tools is an unofficial fan-made site and is not affiliated with MaFi Games.',
+  },
+];
+---
+<BaseLayout
+  title="Captain of Industry v0.8.8d calculators"
+  description="Unofficial Captain of Industry v0.8.8d production chain and ratio calculators for oil, concrete, steel, farms, and steam power."
+  path="/captain-of-industry/"
+  faqs={faqs}
+  appName="Captain of Industry calculators"
+>
+  <CoiSubnav />
+  <p class="inline-flex rounded-full border border-[#7dd3fc]/50 bg-[#7dd3fc]/10 px-3 py-1 text-xs uppercase tracking-wide text-[#7dd3fc]">v0.8.8d Verified</p>
+  <h1 class="mt-3 text-3xl font-semibold">Captain of Industry</h1>
+  <p class="mt-3 max-w-3xl text-[#c5d0e0]">
+    Production-chain and ratio tools for Captain of Industry {coiData.metadata.version}.
+    The extract contains {coiItems.length} items, {coiMachines.length} machines, and {coiRecipes.length} recipes. {coiData.metadata.source}.
+  </p>
+  <p class="mt-3 max-w-3xl text-sm text-[#ffd56a]">
+    Not affiliated with MaFi Games. This is an unofficial planning aid built from verified wiki data.
+  </p>
+
+  <div class="mt-6 grid gap-3 md:grid-cols-2">
+    <a class="panel p-5 no-underline hover:border-[#7dd3fc]" href="/captain-of-industry/calculator/">
+      <p class="text-xs uppercase tracking-wide text-[#7dd3fc]">Interactive tool</p>
+      <h2 class="mt-2 text-xl font-semibold">Production chain & ratio calculator</h2>
+      <p class="mt-2 text-sm text-[#c5d0e0]">Search all 223 items, set a per-60 s target, switch recipes, and expand the upstream chain.</p>
+    </a>
+    {COI_PRESETS.map((preset) => (
+      <a class="panel p-5 no-underline hover:border-[#7dd3fc]" href={preset.path}>
+        <p class="text-xs uppercase tracking-wide text-[#7dd3fc]">Ratio guide</p>
+        <h2 class="mt-2 text-xl font-semibold">{preset.shortTitle}</h2>
+        <p class="mt-2 text-sm text-[#c5d0e0]">{preset.summary}</p>
+      </a>
+    ))}
+  </div>
+
+  <section class="mt-10">
+    <h2 class="mb-3 text-xl font-semibold text-[#7dd3fc]">What the solver reports</h2>
+    <ul class="list-disc space-y-2 pl-5 text-sm text-[#c5d0e0]">
+      <li>Exact and rounded-up machine counts for every recipe in the chain.</li>
+      <li>Total raw inputs, leftover byproducts, workers, power, computing, and maintenance from the v0.8.8d extract.</li>
+      <li>Recipe switching for items with multiple verified recipes, including furnace tiers, concrete aggregate, and farm buildings.</li>
+    </ul>
+  </section>
+
+  <FaqList faqs={faqs} />
+</BaseLayout>
