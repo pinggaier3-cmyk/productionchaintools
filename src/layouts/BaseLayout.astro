@@ -11,13 +11,27 @@ interface Props {
   path: string;
   faqs?: Faq[];
   appName?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
 }
-const { title, description, path, faqs, appName } = Astro.props;
+const { title, description, path, faqs, appName, ogImage, ogImageAlt, ogImageWidth, ogImageHeight } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <SeoHead title={title} description={description} path={path} faqs={faqs} appName={appName} />
+    <SeoHead
+      title={title}
+      description={description}
+      path={path}
+      faqs={faqs}
+      appName={appName}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogImageWidth={ogImageWidth}
+      ogImageHeight={ogImageHeight}
+    />
   </head>
   <body>
     <Header />
