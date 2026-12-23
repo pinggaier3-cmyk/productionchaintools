@@ -1,0 +1,25 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/captain-of-industry/', label: 'Overview' },
+  { href: '/captain-of-industry/calculator/', label: 'Calculator' },
+  { href: '/captain-of-industry/oil-ratios/', label: 'Oil ratios' },
+  { href: '/captain-of-industry/concrete-ratios/', label: 'Concrete' },
+  { href: '/captain-of-industry/steel-ratios/', label: 'Steel' },
+  { href: '/captain-of-industry/farm-ratios/', label: 'Farms' },
+  { href: '/captain-of-industry/steam-power-ratios/', label: 'Steam power' },
+];
+---
+<nav class="mb-6 flex flex-wrap gap-2">
+  {links.map((l) => (
+    <a
+      href={l.href}
+      class:list={[
+        'rounded-full border px-3 py-1 text-sm no-underline',
+        path === l.href ? 'border-[#7dd3fc] bg-[#7dd3fc]/15 text-[#7dd3fc]' : 'border-[#2a3a55] text-[#c5d0e0] hover:border-[#7dd3fc]',
+      ]}
+    >
+      {l.label}
+    </a>
+  ))}
+</nav>

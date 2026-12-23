@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoiSubnav from '../CoiSubnav.astro';
+import FaqList from '../FaqList.astro';
+import ProductionCalculator from './ProductionCalculator';
+import { featuredForPreset, solvePreset, type CoiPreset } from '../../lib/coi/chains';
+import { fmt } from '../../lib/format';
+import { itemName } from '../../lib/coi/data';
+
+interface Props {
+  preset: CoiPreset;
+}
+const { preset } = Astro.props;
+const plan = solvePreset(preset);
+const featured = featuredForPreset(preset);
+---
+<BaseLayout
+  title={`${preset.title} — v0.8.8d calculator`}
+  description={preset.summary}
+  path={preset.path}
+  faqs={preset.faqs}
+  appName={preset.title}
+>
+  <CoiSubnav />
+  <p class="text-xs uppercase tracking-[0.2em] text-[#7dd3fc]">v0.8.8d Verified</p>
+  <h1 class="mt-2 text-3xl font-semibold">{preset.title}</h1>
+  <p class="mt-3 max-w-3xl text-[#c5d0e0]">{preset.summary}</p>
+  {featured && (
+    <p class="mt-3 text-sm text-[#c5d0e0]">Verified ratio: {featured.base_ratio}.</p>
+  )}
+
+  <section class="mt-8">
+    <h2 class="mb-3 text-xl font-semibold text-[#7dd3fc]">Exact v0.8.8d ratio per 60 s</h2>
+    <div class="panel table-scroll overflow-x-auto">
+      <table class="min-w-full text-left text-sm">
+        <thead class="bg-[#182338] text-[#7dd3fc]">
+          <tr>
+            <th class="px-3 py-2">Machine</th>
+            <th class="px-3 py-2">Exact count</th>
+            <th class="px-3 py-2">Inputs / 60 s</th>
+            <th class="px-3 py-2">Outputs / 60 s</th>
+          </tr>
+        </thead>
+        <tbody>
+          {plan.machines.map((row) => (
+            <tr class="border-t border-[#2a3a55]">
+              <td class="px-3 py-2">{row.machineName}</td>
+              <td class="px-3 py-2 font-mono">{fmt(row.machinesExact, 3)}</td>
+              <td class="px-3 py-2">{row.inputs.map((input) => `${fmt(input.amount, 3)} ${input.name}`).join(', ') || '—'}</td>
+              <td class="px-3 py-2">{row.outputs.map((output) => `${fmt(output.amount, 3)} ${output.name}`).join(', ') || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <div class="panel p-4">
+        <h3 class="mb-2 font-semibold text-[#3dd68c]">Chain raw inputs</h3>
+        <ul class="space-y-1 text-sm">
+          {plan.rawInputs.map((row) => (
+            <li>{fmt(row.amount, 3)} {row.name}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="panel p-4">
+        <h3 class="mb-2 font-semibold text-[#f0b429]">Net byproducts</h3>
+        <ul class="space-y-1 text-sm">
+          {plan.netOutputs.length === 0 && <li>None</li>}
+          {plan.netOutputs.map((row) => (
+            <li>{fmt(row.amount, 3)} {row.name}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    {featured?.per_60s && (
+      <p class="mt-3 text-sm text-[#c5d0e0]">
+        Featured extract totals:
+        inputs {Object.entries(featured.per_60s.inputs).map(([id, amount]) => `${fmt(amount, 3)} ${itemName(id)}`).join(', ')};
+        outputs {Object.entries(featured.per_60s.outputs).map(([id, amount]) => `${fmt(amount, 3)} ${itemName(id)}`).join(', ')}.
+      </p>
+    )}
+  </section>
+
+  <section class="mt-10">
+    <h2 class="mb-3 text-xl font-semibold text-[#7dd3fc]">Interactive calculator</h2>
+    <p class="mb-4 text-sm text-[#c5d0e0]">This widget loads the verified {preset.shortTitle} chain. Change the rate, switch recipes, or open the full calculator for any of the 223 items.</p>
+    <ProductionCalculator
+      client:load
+      initialItemId={preset.itemId}
+      initialRate={preset.ratePer60s}
+      initialRecipes={preset.recipeByItem}
+      initialProcess={preset.processByItem ?? {}}
+    />
+  </section>
+
+  <section class="mt-10">
+    <h2 class="mb-3 text-xl font-semibold text-[#7dd3fc]">Setup guide</h2>
+    <ol class="list-decimal space-y-2 pl-5 text-sm text-[#c5d0e0]">
+      {preset.setup.map((step) => <li>{step}</li>)}
+    </ol>
+    {featured?.explanation && <p class="mt-4 text-sm text-[#c5d0e0]">{featured.explanation}</p>}
+  </section>
+
+  {preset.slug === 'farm-ratios' && featured?.rows && (
+    <section class="mt-10">
+      <h2 class="mb-3 text-xl font-semibold text-[#7dd3fc]">Crop yields per 60 s</h2>
+      <div class="panel table-scroll overflow-x-auto">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-[#182338] text-[#7dd3fc]">
+            <tr>
+              <th class="px-3 py-2">Farm</th>
+              <th class="px-3 py-2">Crop</th>
+              <th class="px-3 py-2">Harvest</th>
+              <th class="px-3 py-2">Output / 60 s</th>
+              <th class="px-3 py-2">Water / 60 s</th>
+              <th class="px-3 py-2">Fertilizer I / 60 s</th>
+            </tr>
+          </thead>
+          <tbody>
+            {featured.rows.map((row) => (
+              <tr class="border-t border-[#2a3a55]">
+                <td class="px-3 py-2">{featured.farm_tiers?.[String(row.farm)]?.name ?? String(row.farm)}</td>
+                <td class="px-3 py-2">{itemName(String(row.crop) === 'soybean' ? 'soybean' : String(row.crop))}</td>
+                <td class="px-3 py-2 font-mono">{fmt(Number(row.yield_per_harvest), 3)} / {row.growth_sec}s</td>
+                <td class="px-3 py-2 font-mono">{fmt(Number(row.output_per_60s), 3)}</td>
+                <td class="px-3 py-2 font-mono">{row.water_per_60s != null ? fmt(Number(row.water_per_60s), 3) : 'rain-fed'}</td>
+                <td class="px-3 py-2 font-mono">{row.fertilizer_i_per_60s != null ? fmt(Number(row.fertilizer_i_per_60s), 3) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <p class="mt-8 text-sm text-[#c5d0e0]">
+    Unofficial fan-made tool. Not affiliated with MaFi Games. Numbers come from the bundled Captain of Industry v0.8.8d extract.
+  </p>
+  <FaqList faqs={preset.faqs} />
+</BaseLayout>

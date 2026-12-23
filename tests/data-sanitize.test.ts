@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import wr from '../src/data/wr_sr_data.json';
 import vic3 from '../src/data/vic3_data.json';
+import coi from '../src/data/coi_data.json';
 
 describe('verified data files', () => {
   it('keeps sanitized W&R storage strings and original recipe numbers', () => {
@@ -25,5 +26,15 @@ describe('verified data files', () => {
       .flatMap((g) => g.production_methods)
       .find((pm) => pm.id === 'pm_cannery_fish');
     expect(fish?.weekly_inputs.find((i) => i.good === 'grain')?.amount).toBe(-20);
+  });
+
+  it('keeps Captain of Industry v0.8.8d counts and featured oil totals', () => {
+    expect(coi.metadata.version).toBe('0.8.8d');
+    expect(coi.items).toHaveLength(223);
+    expect(coi.machines).toHaveLength(116);
+    expect(coi.recipes).toHaveLength(626);
+    const oil = coi.featured_chains.find((chain) => chain.id === 'oil-distillation');
+    expect(oil?.per_60s.inputs.crude_oil).toBe(60);
+    expect(oil?.per_60s.outputs.diesel).toBe(36);
   });
 });
