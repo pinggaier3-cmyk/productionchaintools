@@ -13,6 +13,14 @@ const { slug } = Astro.params;
 const building = vic3Buildings.find((b) => b.id === buildingIdFromSlug(slug!));
 if (!building) throw new Error(`Unknown building ${slug}`);
 
+const isConstructionSector = building.id === 'construction_sector';
+const title = isConstructionSector
+  ? 'Victoria 3 Construction Sector Calculator — How Many? v1.15'
+  : `${building.name} Calculator — Victoria 3 v1.15`;
+const description = isConstructionSector
+  ? 'See exact construction points plus steel, iron, and wood input costs. v1.15 verified PMs. Free and instant Victoria 3 calculator in your browser.'
+  : `Free, instant Victoria 3 v1.15 ${building.name} calculator for production methods, goods, workforce, and Economy of Scale. No sign-up.`;
+
 const faqs = [
   {
     q: `How does Economy of Scale apply to ${building.name}?`,
@@ -29,8 +37,8 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title={`${building.name} calculator — Victoria 3 v1.15`}
-  description={`Victoria 3 v1.15 ${building.name} production methods, goods balance, workforce, and Economy of Scale calculator.`}
+  title={title}
+  description={description}
   path={`/victoria-3/buildings/${slug}/`}
   faqs={faqs}
   appName={`${building.name} calculator`}

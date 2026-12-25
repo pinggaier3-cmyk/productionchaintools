@@ -15,8 +15,8 @@ const plan = solvePreset(preset);
 const featured = featuredForPreset(preset);
 ---
 <BaseLayout
-  title={`${preset.title} — v0.8.8d calculator`}
-  description={preset.summary}
+  title={preset.seoTitle}
+  description={preset.seoDescription}
   path={preset.path}
   faqs={preset.faqs}
   appName={preset.title}

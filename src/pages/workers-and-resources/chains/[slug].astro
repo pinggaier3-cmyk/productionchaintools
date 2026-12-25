@@ -16,8 +16,8 @@ if (!chain) throw new Error(`Unknown chain ${slug}`);
 const building = wrBuildingById.get(chain.targetBuildingId);
 ---
 <BaseLayout
-  title={`${chain.title} — Workers & Resources calculator`}
-  description={chain.summary}
+  title={chain.seoTitle}
+  description={chain.seoDescription}
   path={`/workers-and-resources/chains/${chain.slug}/`}
   faqs={chain.faqs}
   appName={chain.title}
