@@ -11,6 +11,8 @@ export interface CoiPreset {
   itemId: string;
   ratePer60s: number;
   summary: string;
+  seoTitle: string;
+  seoDescription: string;
   recipeByItem: Record<string, string>;
   processByItem?: Record<string, string>;
   setup: string[];
@@ -28,6 +30,9 @@ export const COI_PRESETS: CoiPreset[] = [
     ratePer60s: 24,
     summary:
       'v0.8.8d crude oil distillation ratios: one Stage I, Stage II, and Stage III tower turn 60 crude oil and 12 high steam into 12 heavy oil, 36 diesel, 24 naphtha, 12 fuel gas, and 18 sour water per 60 s.',
+    seoTitle: 'Captain of Industry Oil Ratios Calculator (v0.8.8d)',
+    seoDescription:
+      'Free, no sign-up v0.8.8d oil ratios: one Stage I–III train turns 60 crude oil into 36 diesel, 24 naphtha, and 12 fuel gas per 60 s.',
     recipeByItem: {
       naphtha: 'distillation_tower_t3__heavy_distillate_refining',
       light_oil: 'distillation_tower_t2__crude_oil_refining_t2',
@@ -71,6 +76,9 @@ export const COI_PRESETS: CoiPreset[] = [
     ratePer60s: 24,
     summary:
       'v0.8.8d concrete slab ratio: one Rotary Kiln feeds two Concrete Mixers for 24 slabs per 60 s from 9 limestone, 1.5 coal, 6 sand, 18 crushed slag or gravel, and 12 water.',
+    seoTitle: 'Captain of Industry Concrete Calculator (v0.8.8d)',
+    seoDescription:
+      'Free, no sign-up v0.8.8d concrete ratio: 1 Rotary Kiln and 2 Mixers make 24 slabs per 60 s from limestone, coal, sand, slag, and water.',
     recipeByItem: {
       concrete_slab: 'concrete_mixer__concrete_mixing_slag',
       cement: 'rotary_kiln__cement_production',
@@ -110,6 +118,9 @@ export const COI_PRESETS: CoiPreset[] = [
     ratePer60s: (58 * 60) / 180,
     summary:
       'v0.8.8d farm ratios from the official Crops table: an Irrigated farm harvests 58 potatoes every 180 s, or 19.333 potatoes per 60 s, using Fertilizer I and water while fertility is maintained.',
+    seoTitle: 'Captain of Industry Farm Ratios Calculator (v0.8.8d)',
+    seoDescription:
+      'Free, no sign-up v0.8.8d farm ratios: an Irrigated farm yields 19.333 potatoes per 60 s. Compare crops, greenhouses, water, and fertilizer.',
     recipeByItem: {
       potato: 'farm_t2__crop_potato_product_fertilizer',
       vegetables: 'farm_t2__crop_vegetables_product_fertilizer',
@@ -152,6 +163,9 @@ export const COI_PRESETS: CoiPreset[] = [
     ratePer60s: 24,
     summary:
       'v0.8.8d steel ratio on the Blast furnace II route: 24 steel per 60 s from 1.5 Crushers, 1 Blast furnace II, 2 Oxygen furnaces, and 2 Cooled casters.',
+    seoTitle: 'Captain of Industry Steel Ratio Calculator (v0.8.8d)',
+    seoDescription:
+      'Free, no sign-up v0.8.8d steel ratio: 24 steel per 60 s from 1.5 Crushers, 1 Blast furnace II, 2 Oxygen furnaces, and 2 Cooled casters.',
     recipeByItem: {
       steel: 'caster_cooled__steel_casting_cooled',
       molten_steel: 'oxygen_furnace__steel_smelting',
@@ -193,6 +207,9 @@ export const COI_PRESETS: CoiPreset[] = [
     ratePer60s: 12000,
     summary:
       'v0.8.8d steam power ratio: 1 coal boiler, 2 high-pressure turbines, 2 low-pressure turbines, and 2 cooling towers make 18,000 kW mechanical power. Six small generators convert that to 12,000 kW electricity.',
+    seoTitle: 'Captain of Industry Steam Power Calculator (v0.8.8d)',
+    seoDescription:
+      'Free, no sign-up v0.8.8d steam ratio: 1 coal boiler, 2 HP turbines, 2 LP turbines, and 2 cooling towers make 18,000 kW mechanical power.',
     recipeByItem: {
       electricity: 'power_generator_t1__power_generator_t1',
       mech_power: 'turbine_high_press__turbine_high_press',
